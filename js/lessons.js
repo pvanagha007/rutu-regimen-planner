@@ -130,13 +130,14 @@ check("the output shows the name of the first ritu",
 
   /* ------------------------------------------------------------ 2 */
   {
-    id: "which-ritu",
+    id: "tendency",
     number: 2,
-    title: "Which ritu is it?",
+    title: "The farmer's question",
     teaches: "Searching a list of dicts",
     story: [
-      "A farmer comes in, says only \"It is the eighth,\" and waits. Revati does not reach for a calendar. She turns to the page whose months include it.",
-      "Write the function that finds that page.",
+      "A farmer comes in from the fields. \"I need to harvest in the tenth month of this year,\" he says. \"Can you tell me the tendency of that season? Is it kapha, vata or pitta?\"",
+      "Revati does not reach for a calendar. In the register the months are numbered 1 to 12, so she turns to the page whose `months` include 10 and reads its `tendency` line. \"Pitta,\" she tells him. \"The page says it is aggravated.\"",
+      "Write the function that does this for any month.",
     ],
     concept: {
       title: "Search a list of dicts with a loop, and say so when nothing matches",
@@ -144,20 +145,20 @@ check("the output shows the name of the first ritu",
         "Loop over `data[\"ritus\"]`. Each item is a dict, so `ritu[\"months\"]` is a list, and `month in ritu[\"months\"]` is a yes-or-no question.",
         "A search that finds nothing should say so. Returning `None` means \"no answer\", and the caller can test for it with `is None`.",
       ],
-      code: String.raw`def find_by_english(data, english):
+      code: String.raw`def english_name_of(data, name):
     for ritu in data["ritus"]:
-        if ritu["english"] == english:
-            return ritu
+        if ritu["name"] == name:
+            return ritu["english"]
     return None`,
     },
     task: [
-      "Write `find_ritu(data, month)`. It returns the whole ritu dict whose `months` list contains `month`.",
+      "Write `tendency_for(data, month)`. It finds the ritu whose `months` list contains `month` and returns that ritu's `tendency` text.",
       "If no ritu has that month, it returns `None`.",
-      "Print the name of the ritu for month 8.",
+      "Print the tendency for month 10 (the farmer's harvest), then for month 8. Not every tendency names a dosha, as you will see.",
     ],
     hints: [
       "Return from inside the loop as soon as you find a match. Put `return None` after the loop.",
-      "Test membership with `month in ritu[\"months\"]`.",
+      "Test membership with `month in ritu[\"months\"]`, and return `ritu[\"tendency\"]`.",
     ],
     starter: String.raw`import json
 
@@ -165,13 +166,13 @@ with open("ritus.json", encoding="utf-8") as f:
     data = json.load(f)
 
 
-def find_ritu(data, month):
-    """Return the ritu (a dict) whose "months" list contains month.
+def tendency_for(data, month):
+    """Return the "tendency" text of the ritu whose "months" list contains month.
     Return None if no ritu has that month."""
     pass
 
 
-# Print the name of the ritu for month 8.
+# Print the tendency for month 10 (the farmer's harvest), then for month 8.
 `,
     solution: String.raw`import json
 
@@ -179,34 +180,39 @@ with open("ritus.json", encoding="utf-8") as f:
     data = json.load(f)
 
 
-def find_ritu(data, month):
+def tendency_for(data, month):
     for ritu in data["ritus"]:
         if month in ritu["months"]:
-            return ritu
+            return ritu["tendency"]
     return None
 
 
-print(find_ritu(data, 8)["name"])
+print(tendency_for(data, 10))
+print(tendency_for(data, 8))
 `,
     check: String.raw`import json as _json
 _truth = _json.load(open("ritus.json", encoding="utf-8"))
+_expect = {m: r["tendency"] for r in _truth["ritus"] for m in r["months"]}
 
-def _name(month):
-    ritu = find_ritu(_truth, month)
-    return ritu["name"] if ritu else None
-
-check("find_ritu is defined", lambda: callable(find_ritu), "Define it with def find_ritu(data, month):")
-check("month 1 gives Shishira", lambda: _name(1) == "Shishira", "Check each ritu's months list.")
-check("month 7 gives Varsha", lambda: _name(7) == "Varsha", 'Use month in ritu["months"].')
-check("month 12 gives Hemanta", lambda: _name(12) == "Hemanta", "The last ritu holds the last months.")
-check("a month nobody lists (13) gives None", lambda: find_ritu(_truth, 13) is None,
+check("tendency_for is defined", lambda: callable(tendency_for), "Define it with def tendency_for(data, month):")
+check("month 8 gives the tendency of its season",
+      lambda: tendency_for(_truth, 8) == _expect[8],
+      'Find the ritu with month in ritu["months"], then return ritu["tendency"].')
+check("month 10 gives the tendency of its season",
+      lambda: tendency_for(_truth, 10) == _expect[10],
+      "The same function must work for every month, not just 8.")
+check("the first and last months work too (1 and 12)",
+      lambda: tendency_for(_truth, 1) == _expect[1] and tendency_for(_truth, 12) == _expect[12],
+      "Check the ritus at both ends of the list.")
+check("a month nobody lists (13) gives None",
+      lambda: tendency_for(_truth, 13) is None,
       "Put return None after the loop, so it runs only when nothing matched.")
-check("it returns the whole ritu dict, not just the name",
-      lambda: find_ritu(_truth, 3)["english"] == "Spring",
-      "Return ritu, not ritu[\"name\"].")
-check("the output names the ritu for month 8",
-      lambda: "Varsha" in __output__,
-      'Finish with print(find_ritu(data, 8)["name"]).')
+check("it returns the tendency text, not the whole ritu dict",
+      lambda: isinstance(tendency_for(_truth, 8), str),
+      'Return ritu["tendency"], not ritu.')
+check("the output shows the tendencies for months 10 and 8",
+      lambda: _expect[10] in __output__ and _expect[8] in __output__,
+      "Print tendency_for(data, 10) and then tendency_for(data, 8).")
 `,
   },
 
