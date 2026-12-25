@@ -224,7 +224,7 @@ check("the output shows the tendencies for months 10 and 8",
     teaches: "JSONDecodeError and missing keys",
     story: [
       "Rain has reached the shelf. One page has torn, and its text stops halfway through a line. Revati wants a reader that does not give up when a page is damaged.",
-      "She has noticed something else. Not every page names a yoga practice, because the talk this register comes from does not give one for every season. Your code must cope with that too.",
+      "She has noticed something else. Not every page names a yoga practice, since only some specific ritus demand it. Your code must cope with that too.",
     ],
     concept: {
       title: "Expect trouble: damaged JSON and keys that are not there",
