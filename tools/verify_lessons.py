@@ -59,8 +59,11 @@ def failing(res):
     return [c["label"] for c in res["checks"] if not c["ok"]]
 
 
-r = run(by_id["which-ritu"], variant(by_id["which-ritu"], "            return ritu\n", '            return ritu["name"]\n'))
-expect(r["error"] is not None or any("whole ritu dict" in l for l in failing(r)), "chapter 2: returning only the name is caught")
+r = run(by_id["tendency"], variant(by_id["tendency"], 'return ritu["tendency"]', "return ritu"))
+expect(any("tendency text" in l for l in failing(r)), "chapter 2: returning the whole dict instead of the tendency is caught")
+
+r = run(by_id["tendency"], variant(by_id["tendency"], 'return ritu["tendency"]', 'return ritu["name"]'))
+expect(any("tendency of its season" in l for l in failing(r)), "chapter 2: returning the wrong field is caught")
 
 r = run(by_id["torn-page"], variant(by_id["torn-page"], "except json.JSONDecodeError:", "except:"))
 expect(any("specific error" in l for l in failing(r)), "chapter 3: bare except is caught")
