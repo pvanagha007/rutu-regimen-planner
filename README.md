@@ -4,7 +4,7 @@ Author: Anagha P V
 
 > **Folder name:** `json-csv-ritu-regimen-planner`
 
-A story-driven browser lesson that teaches Python's **`json` and `csv` modules**. You are an excavator at Mattur who is pulled into a village that lives by the six ritus of rutucharya (the seasonal regimen). The village healer, Vaidya Revati, needs someone to keep her register. Every chapter is a small job on that register, and you write and run real Python to do it.
+A story-driven browser lesson that teaches Python's **`json` and `csv` modules**. You are an excavator at Mattur who is pulled into a village that lives by the six ritus of ritucharya (the seasonal regimen). The village healer, Vaidya Revati, needs someone to keep her register. Every chapter is a small job on that register, and you write and run real Python to do it.
 
 ## Concepts covered
 
@@ -21,10 +21,10 @@ A story-driven browser lesson that teaches Python's **`json` and `csv` modules**
 |---|---|---|
 | Prologue | The dig at Mattur, the jar, Vaidya Revati | Nothing. Story only. |
 | 1. The register | Read the six pages | Load `ritus.json`, print the count and the first name |
-| 2. Which rutu is it? | A farmer says only a month | `find_ritu(data, month)` |
+| 2. The farmer's question | A farmer asks which dosha tendency his harvest month has | `tendency_for(data, month)` |
 | 3. A torn page | Rain damages a page; some pages have no yoga entry | `read_page(text)` with `try/except`, `yoga_for(ritu)` with `.get` |
 | 4. The daily log | Record how many guidelines were followed each day | Write `adherence.csv` with `DictWriter` |
-| 5. Reading it back | Summarise each rutu | Read the CSV, convert to `int`, build a summary dict |
+| 5. Reading it back | Summarise each ritu | Read the CSV, convert to `int`, build a summary dict |
 | 6. The closing report | One report for the next village | Convert a `date` and a `set`, write `report.json`, read it back and compare |
 | Epilogue | Back in the trench | A recap table |
 
