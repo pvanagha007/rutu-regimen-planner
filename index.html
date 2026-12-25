@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ritu Regimen Planner</title>
+  <meta name="description" content="A PyBe case study: learn Python's json and csv modules by keeping a village register of the six ritus.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the lesson</a>
+
+  <header class="top">
+    <div class="brand">
+      <span class="brand-sa" lang="sa">ऋतुचर्या</span>
+      <span class="brand-en">Ritu Regimen Planner</span>
+    </div>
+    <p class="top-note">A PyBe case study on JSON and CSV</p>
+  </header>
+
+  <div class="shell">
+    <nav class="chapters" aria-label="Chapters">
+      <ol id="chapter-list"></ol>
+    </nav>
+    <main id="main" tabindex="-1">
+      <noscript><p class="notice">This lesson needs JavaScript, because the Python runs in your browser.</p></noscript>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <p>Fictional story. The seasonal content is a simplified summary of one talk on ritucharya, for learning Python only. It is not medical advice.</p>
+  </footer>
+
+  <script>
+    // Browsers block ES modules and web workers on file:// pages, so say so instead of showing a blank page.
+    if (location.protocol === "file:") {
+      document.getElementById("main").innerHTML =
+        '<p class="notice">This page has to be served by a web server, because browsers block modules and workers on file:// pages. ' +
+        'From this folder run <code>python3 -m http.server 8000</code> and open http://localhost:8000. See the README.</p>';
+    }
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
